@@ -2,5 +2,57 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    user-select: none;
 }
 
+.slider {
+    background: url("../images/cl1.jpg") no-repeat center / cover;
+    height: 100vh;
+    position: relative;
+    transition: .5s;
+    .btn {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        background-color: #fff;
+        font: bold 25px sans-serif;
+        padding: 0 20px 5px 20px;
+        border-radius: 10px;
+        transition: .5s;
+        cursor: pointer;
+        animation: btn 1s infinite;
+        box-shadow: 0 0 15px #000;
+        &:hover {
+            background-color: #0008;
+            color: #fff;
+        }
+    }
+    .btn.prev {
+        left: 3%;
+        --pos: -10px;
+    }
+    .btn.next {
+        right: 3%;
+        --pos: 10px;
+    }
+    .radio{
+        position: absolute;
+        bottom: 5%;
+        width: 100%;
+        left: 0;
+        text-align: center;
+        input {
+            accent-color: #008000;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+    }
+}
+
+@keyframes btn {
+    50% {
+        translate: var(--pos) -50%;
+    }
+}

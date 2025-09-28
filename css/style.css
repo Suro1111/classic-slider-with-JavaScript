@@ -2,4 +2,59 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.slider {
+  background: url("../images/cl1.jpg") no-repeat center/cover;
+  height: 100vh;
+  position: relative;
+  transition: 0.5s;
+}
+.slider .btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  background-color: #fff;
+  font: bold 25px sans-serif;
+  padding: 0 20px 5px 20px;
+  border-radius: 10px;
+  transition: 0.5s;
+  cursor: pointer;
+  animation: btn 1s infinite;
+  box-shadow: 0 0 15px #000;
+}
+.slider .btn:hover {
+  background-color: rgba(0, 0, 0, 0.5333333333);
+  color: #fff;
+}
+.slider .btn.prev {
+  left: 3%;
+  --pos: -10px;
+}
+.slider .btn.next {
+  right: 3%;
+  --pos: 10px;
+}
+.slider .radio {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  left: 0;
+  text-align: center;
+}
+.slider .radio input {
+  accent-color: #008000;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+@keyframes btn {
+  50% {
+    translate: var(--pos) -50%;
+  }
 }/*# sourceMappingURL=style.css.map */
